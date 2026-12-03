@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="{{ lang | default('en') }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <style>
+    body { font: 1rem/1.6 system-ui, sans-serif; color: #172230; background: #fff; }
+    main { max-width: 46rem; margin: 3rem auto; padding: 0 1rem; }
+    h1, h2 { line-height: 1.2; }
+    section { margin-block: 2rem; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { padding: .5rem; border-bottom: 1px solid #bcc6cf; text-align: left; vertical-align: top; }
+    code { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>{{ title }}</h1>
+    <p>{{ summary }}</p>
+    {% for section in sections %}
+    <section>
+      <h2>{{ section.heading }}</h2>
+      {% for paragraph in section.paragraphs %}
+      <p>{{ paragraph }}</p>
+      {% endfor %}
+      {% if section.results | default([]) %}
+      <table>
+        <thead>
+          <tr><th scope="col">Result</th><th scope="col">Value</th><th scope="col">Point ID</th></tr>
+        </thead>
+        <tbody>
+          {% for result in section.results %}
+          <tr>
+            <th scope="row">{{ result.label }}</th>
+            <td>{{ result.value }} {{ result.unit }}</td>
+            <td><code>{{ result.point_id }}</code></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% endif %}
+    </section>
+    {% endfor %}
+  </main>
+</body>
+</html>

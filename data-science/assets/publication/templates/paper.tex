@@ -1,0 +1,34 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+\title{\textbf{<< title | tex >>}}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+<< summary | tex >>
+\end{abstract}
+
+{% for section in sections %}
+\section{<< section.heading | tex >>}
+
+{% for paragraph in section.paragraphs %}
+<< paragraph | tex >>
+
+{% endfor %}
+{% if section.results | default([]) %}
+\begin{description}
+{% for result in section.results %}
+\item[] \textbf{<< result.label | tex >>} \par
+<< result.value | tex >> << result.unit | tex >> \par
+Point ID \texttt{<< result.point_id | tex >>}
+{% endfor %}
+\end{description}
+
+{% endif %}
+{% endfor %}
+\end{document}
